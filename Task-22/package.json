@@ -2,10 +2,10 @@
   "name": "movie-template",
   "version": "1.0.0",
   "description": "Template for movie app project (HTML pages only)",
-  "main": "index.js",
+  "main": "index.ts",
   "type": "module",
   "scripts": {
-    "dev": "node --watch index.js"
+    "dev": "node --watch --import tsx index.ts"
   },
   "keywords": [],
   "author": "eyad",
@@ -18,6 +18,7 @@
     "express-session": "^1.19.0",
     "mongoose": "^9.11.4",
     "multer": "^2.5.0",
+    "tsx": "^4.19.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {

@@ -3,6 +3,7 @@ import { pagesRouter } from "./routes/pages.routes.js";
 import { authRouter } from "./routes/auth.routes.js";
 import cookieParser from "cookie-parser";
 import { postRouter } from "./routes/post.routes.js";
+import path from "path";
 
 const app = express();
 app.use(express.json());
@@ -15,6 +16,9 @@ app.use((req, res, next) => {
 
 
 app.use(cookieParser())
+
+// Uploaded post images are stored in the project's uploads directory.
+app.use("/uploads", express.static(path.join(import.meta.dirname, "uploads")));
 
 
 app.use("/auth", authRouter)
