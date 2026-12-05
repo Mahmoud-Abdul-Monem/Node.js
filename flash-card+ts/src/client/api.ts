@@ -22,9 +22,10 @@ interface StudySocketClient {
 
 declare const io:
   | ((opts?: {
-      reconnectionAttempts?: number;
-      timeout?: number;
-    }) => StudySocketClient)
+    reconnectionAttempts?: number;
+    timeout?: number;
+    closeOnBeforeunload: boolean;
+  }) => StudySocketClient)
   | undefined;
 
 let studySocket: StudySocketClient | null = null;
@@ -72,8 +73,11 @@ function initStudySocket(badgeEl: HTMLSpanElement): void {
   if (typeof io !== "function" || studySocket) return;
 
   try {
-    const socket = io({ reconnectionAttempts: 3, timeout: 3000 });
-    studySocket = socket;
+    const socket = io({
+      reconnectionAttempts: 3,
+      timeout: 3000,
+      closeOnBeforeunload: true,
+    }); studySocket = socket;
 
     socket.on("study:presence", (payload) => {
       if (typeof payload?.count !== "number") return;
