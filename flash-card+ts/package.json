@@ -8,7 +8,9 @@
     "build:client": "tsc -p tsconfig.client.json",
     "dev": "npm run build:client && node --watch src/index.ts",
     "start": "npm run build:client && node src/index.ts",
-    "typecheck": "tsc --noEmit && tsc -p tsconfig.client.json --noEmit"
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.client.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "keywords": [
     "flashcards",
